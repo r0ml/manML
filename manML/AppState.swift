@@ -90,7 +90,7 @@ final class SourceWrapper {
         self.mantext = urlToMantext(item.initialURL)
 
         let events = p.navigations
-        Task {
+        let _ = Task {
           for try await event in events {
             if event == .finished {
               try await p.callJavaScript(myJavascriptString)
@@ -113,7 +113,7 @@ final class SourceWrapper {
         self.mantext = urlToMantext(url)
 
         let events = p.navigations
-        Task {
+        let _ = Task {
           for try await event in events {
             if event == .finished {
               try await p.callJavaScript(myJavascriptString)

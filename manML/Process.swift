@@ -37,7 +37,7 @@ public func captureStdoutLaunch(_ command: String, _ input : String? = nil,
     }
   }
   
-  Task.detached {
+  let _ = Task.detached {
     try await Task.sleep(nanoseconds: UInt64( Double(NSEC_PER_SEC) * 2 ) )
     process.interrupt()
   }
