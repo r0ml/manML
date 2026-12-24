@@ -389,9 +389,24 @@ extension Mandoc {
         }
       case "Ex":
         let _ = await next() // should equal "-std"
-        let j = await next()?.value ?? Substring(name ?? "??")
-        thisCommand = "The \(span("utility",j, lineNo)) utility exits 0 on success, and >0 if an error occurs."
-
+        var n = 0
+        thisCommand = "The "
+        while let j = await next()?.value {
+          n += 1
+          if n > 1 {
+            thisCommand.append(contentsOf: span("", " and ", lineNo))
+          }
+          thisCommand.append(contentsOf: span("utility", j, lineNo))
+        }
+        if n == 0 {
+          thisCommand = ""
+        } else if n == 1 {
+          thisCommand.append(" utility exits")
+        } else {
+          thisCommand.append(" utilities exit")
+        }
+        thisCommand.append(" 0 on success, and >0 if an error occurs.")
+          
         // Function argument
       case "Fa":
         //        let sep = parseState.wasFa ? ", " : ""
