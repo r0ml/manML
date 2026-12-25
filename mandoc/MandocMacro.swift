@@ -399,13 +399,14 @@ extension Mandoc {
           thisCommand.append(contentsOf: span("utility", j, lineNo))
         }
         if n == 0 {
-          thisCommand = ""
-        } else if n == 1 {
+          thisCommand.append(contentsOf: span("utility", name ?? "current", lineNo))
+        }
+        if n < 2 {
           thisCommand.append(" utility exits")
         } else {
           thisCommand.append(" utilities exit")
         }
-        thisCommand.append(" 0 on success, and >0 if an error occurs.")
+        thisCommand.append(span("", " 0 on success, and >0 if an error occurs.", lineNo) )
           
         // Function argument
       case "Fa":
